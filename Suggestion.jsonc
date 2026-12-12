@@ -1,0 +1,111 @@
+{
+  "name": "Suggestion",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "\u041a\u0440\u0430\u0442\u043a\u0430\u044f \u0441\u0443\u0442\u044c \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u0438\u044f"
+    },
+    "body": {
+      "type": "string",
+      "description": "\u041f\u043e\u0434\u0440\u043e\u0431\u043d\u043e\u0435 \u043e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u0438\u0434\u0435\u0438"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "comfort",
+        "clubs",
+        "events",
+        "food",
+        "study",
+        "technology",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "yellow",
+        "green",
+        "sky",
+        "gray"
+      ],
+      "default": "other"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "review",
+        "clarify",
+        "accepted",
+        "in_progress",
+        "resolved",
+        "closed"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "pink",
+        "purple",
+        "yellow",
+        "green",
+        "gray"
+      ],
+      "default": "new"
+    },
+    "likes": {
+      "type": "number",
+      "default": 0
+    },
+    "comments_count": {
+      "type": "number",
+      "default": 0
+    },
+    "anonymous": {
+      "type": "boolean",
+      "default": false
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "staff_reply": {
+      "type": "string"
+    },
+    "published": {
+      "type": "boolean",
+      "default": true
+    },
+    "needs_review": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "title",
+    "body"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
