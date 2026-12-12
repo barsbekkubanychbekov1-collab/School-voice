@@ -1,0 +1,62 @@
+import { useQuery } from "@tanstack/react-query";
+import { Lock, ShieldCheck } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { StatusBadge, TagBadge } from "@/components/posts/Badges";
+import { labelOf, PROBLEM_CATEGORIES } from "@/lib/taxonomy";
+
+export function MyConfidentialReports() {
+  const { data: reports = [], isLoading } = useQuery({
+    queryKey: ["my-confidential"],
+    queryFn: async () => {
+      const page = await base44.entities.ConfidentialReport.filter({}, { sort: "-created_date", limit: 20 });
+      return page.items ?? [];
+    },
+  });
+
+  if (isLoading || reports.length === 0) return null;
+
+  return (
+    <section className="mt-8">
+      <div className="flex items-center gap-2">
+        <Lock className="h-4 w-4 text-accent" />
+        <h2 className="text-[15px] font-medium text-foreground">Мои конфиденциальные обращения</h2>
+      </div>
+      <p className="mt-1 text-[12px] text-muted-foreground">
+        Эти обращения не публикуются в ленте. Их видит только администрация школы.
+      </p>
+
+      <div className="mt-3 space-y-3">
+        {reports.map((report) => (
+          <article key={report.id} className="rounded-2xl border border-border/80 bg-card p-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <TagBadge>{labelOf(PROBLEM_CATEGORIES, report.category)}</TagBadge>
+              <StatusBadge status={report.status} />
+              {report.urgency === "urgent" && (
+                <span className="rounded-full border border-rose-500/25 bg-rose-500/10 px-2.5 py-0.5 text-[11px] font-medium text-rose-700 dark:text-rose-300">
+                  Срочно
+                </span>
+              )}
+            </div>
+            <p className="mt-2 line-clamp-3 whitespace-pre-line text-[13px] leading-relaxed text-foreground/80">
+              {report.description}
+            </p>
+            {report.staff_reply ? (
+              <div className="mt-3 rounded-xl border border-primary/20 bg-primary/[0.06] p-3">
+                <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-primary">
+                  <ShieldCheck className="h-3.5 w-3.5" /> Ответ школы
+                </p>
+                <p className="mt-1 whitespace-pre-line text-[12.5px] leading-relaxed text-foreground/85">
+                  {report.staff_reply}
+                </p>
+              </div>
+            ) : (
+              <p className="mt-2 text-[11.5px] text-muted-foreground">Ответ появится здесь, когда обращение рассмотрят.</p>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default MyConfidentialReports;
