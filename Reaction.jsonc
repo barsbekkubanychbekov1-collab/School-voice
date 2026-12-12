@@ -1,0 +1,42 @@
+{
+  "name": "Reaction",
+  "type": "object",
+  "properties": {
+    "target_type": {
+      "type": "string",
+      "enum": [
+        "suggestion",
+        "problem",
+        "appreciation",
+        "voice"
+      ],
+      "enumColors": [
+        "blue",
+        "red",
+        "pink",
+        "purple"
+      ]
+    },
+    "target_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "target_type",
+    "target_id"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
